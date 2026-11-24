@@ -5,6 +5,7 @@ import { ScrollTop } from "@/components/ScrollTop";
 import { Tilt3D } from "@/components/Tilt3D";
 import { GsapEffects } from "@/components/GsapEffects";
 import { SkyBackground } from "@/components/SkyBackground";
+import { HashScroll } from "@/components/HashScroll";
 import { CustomCursor } from "@/components/CustomCursor";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
@@ -118,6 +119,7 @@ export default function RootLayout({
         <LanguageProvider>
           {children}
           <GsapEffects />
+          <HashScroll />
           <CustomCursor />
           <ScrollTop />
           <Tilt3D />
