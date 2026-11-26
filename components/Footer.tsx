@@ -19,26 +19,6 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
-      <div className="wrap">
-        <div className="footer-cta reveal" data-reveal="zoom">
-          <p className="section-kicker">{t.contact.kicker}</p>
-          <h2 className="footer-cta-title">{t.contact.title}</h2>
-          <a className="btn btn-primary" href="#apply">
-            {t.hero.cta}
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M3 8h9M8 4l4 4-4 4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
-        </div>
-      </div>
-
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <a className="brand" href="#top">

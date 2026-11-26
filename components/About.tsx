@@ -1,6 +1,5 @@
 "use client";
 
-import { siteConfig } from "@/lib/site";
 import { useT } from "./LanguageProvider";
 
 /**
@@ -26,33 +25,21 @@ export function About() {
                 {p}
               </p>
             ))}
-
-            <div className="about-builds reveal">
-              <h3>{a.buildTitle}</h3>
-              <ul>
-                {a.builds.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
           </div>
 
-          <figure className="about-figure reveal" data-reveal="zoom">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={siteConfig.images.board}
-              alt={a.imgAlt}
-              loading="lazy"
-              decoding="async"
-              width={730}
-              height={560}
-            />
-          </figure>
+          <aside className="about-builds reveal">
+            <h3>{a.buildTitle}</h3>
+            <ul>
+              {a.builds.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </aside>
         </div>
 
         <div className="triad">
           {a.triad.map((item) => (
-            <article className="triad-card tilt reveal" data-reveal="flip" key={item.letter}>
+            <article className="triad-card reveal" key={item.letter}>
               <span className="triad-letter" aria-hidden="true">
                 {item.letter}
               </span>

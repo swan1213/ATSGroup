@@ -67,11 +67,11 @@ export function Contact() {
             {status === "success" ? (
               <div className="form-success" role="status">
                 <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-                  <circle cx="22" cy="22" r="21" fill="none" stroke="#f5b942" strokeWidth="2" />
+                  <circle cx="22" cy="22" r="21" fill="none" stroke="#d6a54e" strokeWidth="2" />
                   <path
                     d="M14 22.5l5.5 5.5L31 16"
                     fill="none"
-                    stroke="#f5b942"
+                    stroke="#d6a54e"
                     strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"

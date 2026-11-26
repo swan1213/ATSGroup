@@ -31,5 +31,5 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 
-# brand source images (large AI-generated originals; derived WebP lives in public/brand)
+# brand source images (large originals, not committed)
 /brand-source/

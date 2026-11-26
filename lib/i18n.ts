@@ -25,15 +25,20 @@ type Dict = {
     l1: string; l2: string;
     lede: string;
     cta: string; secondary: string;
-    imgAlt: string;
+    panel: {
+      title: string;
+      us: { name: string; place: string; items: string[] };
+      you: { name: string; place: string; items: string[] };
+      result: string;
+    };
     stats: { dt: string; dd: string }[];
   };
   deal: {
     kicker: string; title: string; sub: string;
-    items: { role: string; title: string; body: string; alt: string }[];
+    items: { role: string; title: string; body: string }[];
   };
   who: {
-    kicker: string; title: string; sub: string; imgAlt: string;
+    kicker: string; title: string; sub: string;
     forTitle: string; forItems: string[];
     notTitle: string; notItems: string[];
   };
@@ -42,12 +47,12 @@ type Dict = {
     steps: { no: string; title: string; body: string }[];
   };
   terms: {
-    kicker: string; title: string; sub: string; imgAlt: string;
+    kicker: string; title: string; sub: string;
     rows: { title: string; body: string }[];
     note: string;
   };
   about: {
-    kicker: string; title: string; imgAlt: string;
+    kicker: string; title: string;
     paras: string[];
     triad: { letter: string; word: string; body: string }[];
     buildTitle: string; builds: string[];
@@ -86,8 +91,20 @@ const en: Dict = {
       "We are a software and AI studio in Tokyo. We have the engineering capacity and the work to sell — what we do not have is someone on the ground in the United States. If that is you, there is a straightforward arrangement to be made.",
     cta: "Apply as a partner",
     secondary: "See how it works",
-    imgAlt:
-      "A tiger and a bald eagle in business suits shaking hands in front of a US flag and a city skyline",
+    panel: {
+      title: "The partnership model",
+      us: {
+        name: "ATS Group",
+        place: "Tokyo, Japan",
+        items: ["Engineering and AI delivery", "Scoping and pricing", "Ongoing client support"],
+      },
+      you: {
+        name: "You",
+        place: "United States",
+        items: ["Your professional network", "Introductions and meetings", "Local credibility"],
+      },
+      result: "A share of the profit on every deal that closes, agreed in writing before work begins.",
+    },
     stats: [
       { dt: "$0", dd: "to become a partner" },
       { dt: "Written", dd: "terms before anything starts" },
@@ -105,21 +122,18 @@ const en: Dict = {
         title: "The opportunities.",
         body:
           "Real engineering and AI work from our Tokyo studio: web platforms, automation, AI integration, CMS and CRM builds. We scope it, price it, build it and support it. You are never selling something that does not exist yet.",
-        alt: "Close-up of the tiger in a suit with a gold paw-print lapel pin",
       },
       {
         role: "You bring",
         title: "The local connections.",
         body:
           "You know businesses in the US that need this work, and you can get a first conversation started. Introductions, meetings, and the credibility that only comes from being local. No technical background is required.",
-        alt: "Close-up of the bald eagle in a suit with a US flag lapel pin",
       },
       {
         role: "Together",
         title: "We share the profit.",
         body:
           "When a deal closes, you take an agreed share of the profit on it. The percentage is written down before we begin and it does not change afterwards. No clawbacks, no moving targets.",
-        alt: "A tiger paw and a human hand in a firm handshake",
       },
     ],
   },
@@ -128,7 +142,6 @@ const en: Dict = {
     kicker: "Who this is for",
     title: "The right partner, not the most partners.",
     sub: "We are looking for one or two people to work with properly, not a list of names. It is worth being honest about the fit in both directions.",
-    imgAlt: "The tiger in a suit surrounded by a group of eagles in business attire",
     forTitle: "This fits if",
     forItems: [
       "You live and work in the United States and have a genuine professional network.",
@@ -182,8 +195,6 @@ const en: Dict = {
     kicker: "Transparency",
     title: "Simple agreement. Full transparency.",
     sub: "A partner offer that cannot answer these four questions is not worth taking. So here are our answers up front.",
-    imgAlt:
-      "The tiger and the eagle in suits, arm in arm, giving a thumbs up with the Statue of Liberty behind them",
     rows: [
       {
         title: "No upfront payment, ever",
@@ -213,7 +224,6 @@ const en: Dict = {
   about: {
     kicker: "Who you would be partnering with",
     title: "ATS Group, Tokyo.",
-    imgAlt: "The tiger in a three-piece suit at a desk with a glowing globe",
     paras: [
       "We are a small, senior engineering studio in Tokyo. We build production software and applied AI for businesses — the unglamorous kind of work that has to keep running on Monday morning, not demos.",
       "The work is good and the team is solid. Our limitation is reach: building trust with a business in the United States from an office in Tokyo is slow, and introductions from someone the client already knows are worth more than any amount of outbound email.",
@@ -319,7 +329,20 @@ const ja: Dict = {
       "私たちは東京のソフトウェア・AI スタジオです。開発力も、提供できる案件もあります。足りないのは、アメリカ現地で動ける人です。心当たりがあれば、話は単純です。",
     cta: "パートナーに応募する",
     secondary: "進め方を見る",
-    imgAlt: "星条旗と街並みを背景に、スーツ姿のトラとハクトウワシが握手している",
+    panel: {
+      title: "パートナーシップの仕組み",
+      us: {
+        name: "ATS Group",
+        place: "日本・東京",
+        items: ["開発・AIソリューションの提供", "要件定義と見積もり", "納品後の継続サポート"],
+      },
+      you: {
+        name: "あなた",
+        place: "アメリカ",
+        items: ["あなたのビジネスネットワーク", "顧客の紹介と商談", "現地での信頼"],
+      },
+      result: "成約した案件ごとに利益をシェア。条件は着手前に書面で合意します。",
+    },
     stats: [
       { dt: "0円", dd: "パートナー参加に費用は不要" },
       { dt: "書面", dd: "着手前に条件を明文化" },
@@ -337,21 +360,18 @@ const ja: Dict = {
         title: "案件。",
         body:
           "東京のスタジオが手がける実際の開発・AI 案件です。Web プラットフォーム、業務自動化、AI 連携、CMS・CRM 構築。要件定義から見積り、開発、保守まで私たちが担当します。存在しないものを売っていただくことはありません。",
-        alt: "金の肉球ピンバッジを着けたスーツ姿のトラのクローズアップ",
       },
       {
         role: "あなたが持ち込むもの",
         title: "現地のつながり。",
         body:
           "この種の仕事を必要とする米国企業をご存じで、最初の会話を始められる方。紹介、面談、そして現地にいる人だけが持つ信用です。技術的な知識は必要ありません。",
-        alt: "星条旗のピンバッジを着けたスーツ姿のハクトウワシのクローズアップ",
       },
       {
         role: "ふたりで",
         title: "利益を分け合う。",
         body:
           "成約した案件の利益から、合意した割合をお渡しします。その割合は着手前に書面化し、後から変更することはありません。遡っての減額も、条件の後出しもありません。",
-        alt: "トラの前足と人の手がしっかりと握手している様子",
       },
     ],
   },
@@ -360,7 +380,6 @@ const ja: Dict = {
     kicker: "こんな方へ",
     title: "数より、ひとりの適任者を。",
     sub: "名簿を作りたいのではなく、一人か二人の方ときちんと組みたいと考えています。相性については、お互い率直であるべきです。",
-    imgAlt: "ビジネススーツのワシたちに囲まれた、スーツ姿のトラ",
     forTitle: "こんな方に向いています",
     forItems: [
       "米国在住で、実際に機能する人脈をお持ちの方。",
@@ -414,7 +433,6 @@ const ja: Dict = {
     kicker: "透明性",
     title: "簡潔な契約。完全な透明性。",
     sub: "この 4 つの問いに答えられないパートナー募集は、受けるに値しません。ですので、先にこちらから答えます。",
-    imgAlt: "自由の女神像を背景に、肩を組んで親指を立てるスーツ姿のトラとワシ",
     rows: [
       {
         title: "前払いは一切ありません",
@@ -444,7 +462,6 @@ const ja: Dict = {
   about: {
     kicker: "組む相手について",
     title: "ATS Group（東京）",
-    imgAlt: "光る地球儀を置いたデスクに座る、スリーピーススーツ姿のトラ",
     paras: [
       "東京にある、少数精鋭のエンジニアリングスタジオです。企業向けの実運用ソフトウェアと応用 AI を開発しています。デモではなく、月曜の朝も動き続けなければならない、地味な種類の仕事です。",
       "仕事の質もチームも確かです。足りないのは到達力です。東京のオフィスから米国企業との信頼関係を築くには時間がかかり、クライアントがすでに知っている人からの紹介は、どれだけの営業メールよりも価値があります。",
@@ -549,7 +566,20 @@ const zh: Dict = {
       "我们是一家位于东京的软件与 AI 工作室。我们有开发能力，也有可以承接的项目，唯独缺少一位在美国本地的伙伴。如果这说的是您，事情其实很简单。",
     cta: "申请成为合作伙伴",
     secondary: "了解合作流程",
-    imgAlt: "身着西装的老虎与白头鹰在美国国旗和城市天际线前握手",
+    panel: {
+      title: "合作模式",
+      us: {
+        name: "ATS Group",
+        place: "日本·东京",
+        items: ["工程开发与AI交付", "需求评估与报价", "持续客户支持"],
+      },
+      you: {
+        name: "您",
+        place: "美国",
+        items: ["您的业务人脉", "客户引荐与会谈", "本地信誉"],
+      },
+      result: "每笔成交项目都分享利润，条款在开工前以书面形式约定。",
+    },
     stats: [
       { dt: "0 元", dd: "成为合作伙伴无需任何费用" },
       { dt: "书面", dd: "开始前先写清条款" },
@@ -567,21 +597,18 @@ const zh: Dict = {
         title: "项目机会。",
         body:
           "来自东京工作室的真实开发与 AI 项目：Web 平台、流程自动化、AI 集成、CMS 与 CRM 建设。需求梳理、报价、开发与维护都由我们负责。您绝不需要去推销尚不存在的东西。",
-        alt: "佩戴金色爪印徽章、身着西装的老虎特写",
       },
       {
         role: "您提供",
         title: "本地人脉。",
         body:
           "您认识需要这类服务的美国企业，并且能促成第一次对话。介绍、会面，以及只有身在本地才具备的信任感。不需要任何技术背景。",
-        alt: "佩戴美国国旗徽章、身着西装的白头鹰特写",
       },
       {
         role: "我们共同",
         title: "分享利润。",
         body:
           "项目成交后，您将按约定比例分得利润。该比例在开始前以书面确定，之后不会更改。不会事后追扣，也不会临时调整标准。",
-        alt: "虎爪与人手紧紧相握",
       },
     ],
   },
@@ -590,7 +617,6 @@ const zh: Dict = {
     kicker: "适合谁",
     title: "我们要的是合适的人，不是最多的人。",
     sub: "我们希望认真地与一两位伙伴合作，而不是攒一份名单。合适与否，双方都该坦诚。",
-    imgAlt: "身着西装的老虎被一群商务装扮的鹰围绕",
     forTitle: "以下情况比较合适",
     forItems: [
       "您在美国生活和工作，并拥有真实有效的职业人脉。",
@@ -644,7 +670,6 @@ const zh: Dict = {
     kicker: "透明度",
     title: "简单的协议，完全的透明。",
     sub: "一个回答不了这四个问题的合作邀约，不值得接受。所以我们先把答案放在这里。",
-    imgAlt: "身着西装的老虎与鹰搭肩竖起大拇指，背景是自由女神像",
     rows: [
       {
         title: "永远没有预付费用",
@@ -674,7 +699,6 @@ const zh: Dict = {
   about: {
     kicker: "您将与谁合作",
     title: "ATS Group，东京。",
-    imgAlt: "身着三件套西装的老虎坐在办公桌前，桌上有发光的地球仪",
     paras: [
       "我们是东京一家精干的工程工作室，为企业开发生产级软件与应用型 AI —— 是那种必须在周一早晨继续运转的、不起眼的工作，而不是演示。",
       "工作质量和团队都没有问题，我们欠缺的是触达能力。从东京的办公室与美国企业建立信任非常缓慢，而来自客户已经认识的人的引荐，胜过任何数量的陌生开发邮件。",

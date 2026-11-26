@@ -1,6 +1,5 @@
 "use client";
 
-import { siteConfig } from "@/lib/site";
 import { useT } from "./LanguageProvider";
 
 /**
@@ -21,21 +20,9 @@ export function Terms() {
           <p className="section-sub">{tm.sub}</p>
         </header>
 
-        <figure className="terms-banner reveal" data-reveal="zoom">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={siteConfig.images.duo}
-            alt={tm.imgAlt}
-            loading="lazy"
-            decoding="async"
-            width={1150}
-            height={425}
-          />
-        </figure>
-
         <div className="terms-grid">
           {tm.rows.map((row) => (
-            <article className="terms-card tilt reveal" key={row.title}>
+            <article className="terms-card reveal" key={row.title}>
               <span className="terms-shield" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24">
                   <path

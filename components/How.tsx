@@ -59,7 +59,7 @@ export function How() {
               <div className="how-marker" aria-hidden="true">
                 <span>{step.no}</span>
               </div>
-              <div className="how-card tilt">
+              <div className="how-card">
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </div>

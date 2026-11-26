@@ -3,19 +3,18 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { siteConfig } from "@/lib/site";
 import { useT } from "./LanguageProvider";
 import { CountUp } from "./CountUp";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Image-led hero: the tiger/eagle handshake carries the message, the copy
- * explains it. The artwork is a plain <img> (already cropped and converted
- * to WebP at build time) so there is no layout shift and no next/image config.
+ * Hero: the pitch on the left, and on the right a panel that lays out the
+ * partnership model (who brings what, and how the profit is shared).
  */
 export function Hero() {
   const t = useT();
+  const p = t.hero.panel;
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -43,22 +42,16 @@ export function Hero() {
 
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
       tl.from(q(".eyebrow"), { y: 20, autoAlpha: 0, duration: 0.8 })
-        .from(q(".hero-title .line-inner"), { yPercent: 115, rotation: 2, duration: 1.2, stagger: 0.12 }, "-=0.5")
+        .from(q(".hero-title .line-inner"), { yPercent: 110, duration: 1.1, stagger: 0.12 }, "-=0.5")
         .from(q(".lede"), { y: 24, autoAlpha: 0, duration: 0.9 }, "-=0.8")
         .from(q(".hero-actions .btn"), { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.1, ...noCssTransition }, "-=0.7")
         .from(q(".hero-stats > div"), { y: 20, autoAlpha: 0, duration: 0.7, stagger: 0.1 }, "-=0.6")
-        .from(q(".hero-figure"), { scale: 0.92, autoAlpha: 0, duration: 1.4, ease: "expo.out" }, 0.15);
+        .from(q(".hero-panel"), { y: 24, autoAlpha: 0, duration: 1.1, ease: "power3.out" }, 0.25);
 
       // gentle parallax as the hero scrolls away
       gsap.to(q(".hero-copy"), {
-        yPercent: -14,
-        autoAlpha: 0.2,
-        ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
-      });
-      gsap.to(q(".hero-figure img"), {
-        yPercent: 8,
-        scale: 1.06,
+        yPercent: -8,
+        autoAlpha: 0.4,
         ease: "none",
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
       });
@@ -118,17 +111,28 @@ export function Hero() {
           </dl>
         </div>
 
-        <figure className="hero-figure hero-anim">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={siteConfig.images.hero}
-            alt={t.hero.imgAlt}
-            width={1048}
-            height={485}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </figure>
+        <aside className="hero-panel hero-anim" aria-label={p.title}>
+          <p className="hero-panel-title">{p.title}</p>
+          <div className="hero-panel-sides">
+            {[p.us, p.you].map((side, i) => (
+              <div className={i ? "hp-side hp-side--you" : "hp-side"} key={side.name}>
+                <p className="hp-name">{side.name}</p>
+                <p className="hp-place">{side.place}</p>
+                <ul>
+                  {side.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <span className="hp-link" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20">
+                <path d="M4 7h12M12 3l4 4-4 4M16 13H4M8 9l-4 4 4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </div>
+          <p className="hp-result">{p.result}</p>
+        </aside>
       </div>
 
       <a className="scroll-cue hero-anim" href="#offer" aria-label={t.hero.secondary}>

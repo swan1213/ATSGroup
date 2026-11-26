@@ -2,7 +2,7 @@
 
 import { useT } from "./LanguageProvider";
 
-/** Company facts as a grid of glass tiles. */
+/** Company facts as a two-column profile table. */
 export function Company() {
   const t = useT();
   const co = t.company;
@@ -15,9 +15,9 @@ export function Company() {
           <h2>{co.title}</h2>
         </header>
 
-        <dl className="fact-grid">
+        <dl className="fact-grid reveal">
           {co.rows.map((row, i) => (
-            <div className="fact tilt reveal" data-reveal="zoom" key={i}>
+            <div className="fact" key={i}>
               <dt>{row.label}</dt>
               <dd>{row.value}</dd>
             </div>

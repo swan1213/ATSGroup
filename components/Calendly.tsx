@@ -23,7 +23,7 @@ export function Calendly() {
 
   const url =
     `${siteConfig.calendly}?hide_gdpr_banner=1` +
-    "&background_color=0e1525&text_color=e9edf5&primary_color=f5b942";
+    "&background_color=0a1222&text_color=eef2f8&primary_color=d6a54e";
 
   return (
     <div

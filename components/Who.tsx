@@ -1,6 +1,5 @@
 "use client";
 
-import { siteConfig } from "@/lib/site";
 import { useT } from "./LanguageProvider";
 
 /**
@@ -22,18 +21,6 @@ export function Who() {
         </header>
 
         <div className="who-grid">
-          <figure className="who-figure reveal" data-reveal="zoom">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={siteConfig.images.crowd}
-              alt={w.imgAlt}
-              loading="lazy"
-              decoding="async"
-              width={700}
-              height={545}
-            />
-          </figure>
-
           <div className="who-lists">
             <div className="who-list who-list--yes reveal">
               <h3>

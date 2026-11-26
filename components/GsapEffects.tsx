@@ -12,30 +12,12 @@ gsap.registerPlugin(ScrollTrigger);
  * LanguageProvider. Components only add classes / data attributes; this
  * file owns the motion.
  *
- *  .reveal                    3D rise-in when scrolled into view
- *  .reveal[data-reveal=flip]  card flips in around the Y axis
- *  .reveal[data-reveal=zoom]  pushes forward out of depth
- *
- * Buttons have no magnetic hover: in this theme a button's hover IS its
- * transform (it presses down into its own hard shadow), and a GSAP tween
- * writing x/y would fight that CSS transition for the same property.
+ *  .reveal   short fade-and-rise when scrolled into view
  *
  * Everything is skipped under prefers-reduced-motion (content just shows).
  */
 
 const REVEAL = ".reveal:not([data-gs])";
-
-/** Per-variant starting pose for a revealed element. */
-function fromPose(el: Element) {
-  switch ((el as HTMLElement).dataset.reveal) {
-    case "flip":
-      return { rotationY: -75, rotationX: 8, y: 30, z: -120, transformOrigin: "50% 50% -60px" };
-    case "zoom":
-      return { scale: 0.82, z: -200, y: 40, rotationX: 10, transformOrigin: "50% 50%" };
-    default:
-      return { y: 56, rotationX: -14, transformOrigin: "50% 100%" };
-  }
-}
 
 function setupReveals() {
   const els = gsap.utils.toArray<HTMLElement>(REVEAL);
@@ -60,17 +42,18 @@ function setupReveals() {
         const delay = Math.min(i++, 4) * 0.1;
         gsap.fromTo(
           el,
-          { autoAlpha: 0, transformPerspective: 1000, ...fromPose(el) },
+          { autoAlpha: 0, y: 24 },
           {
-            autoAlpha: 1, x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: 0,
-            duration: (el as HTMLElement).dataset.reveal === "flip" ? 1.3 : 1.05,
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.9,
             ease: "power3.out",
             delay,
             // CSS transitions on transform would smear GSAP's per-frame updates
             onStart: () => el.classList.add("gsap-animating"),
             onComplete: () => el.classList.remove("gsap-animating"),
-            // hand `transform` back to CSS (the .tilt hover effect owns it)
-            clearProps: "transform,transformPerspective",
+            // hand `transform` back to CSS (hover effects own it)
+            clearProps: "transform",
           }
         );
       });
