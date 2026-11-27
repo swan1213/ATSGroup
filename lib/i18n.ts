@@ -252,7 +252,7 @@ const en: Dict = {
       { label: "Company name", value: "ATS Group" },
       { label: "Established", value: "2024" },
       { label: "Location", value: "Tokyo, Japan" },
-      { label: "Representatives", value: "Daniel (Hiro Tanaka), Akira Iwata" },
+      { label: "Representatives", value: "Daniel (Hiro Tanaka), Akira Iwata, Nicky Li" },
       { label: "Business", value: "Full-stack development, AI automation, CMS & CRM solutions" },
       { label: "Working languages", value: "English / 日本語 / 中文" },
     ],
